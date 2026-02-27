@@ -1,8 +1,7 @@
-﻿require('dotenv').config();
+require('dotenv').config();
 const express = require('express');
 const cors = require('cors');
 const { initFirebaseAdmin } = require('./firebaseAdmin');
-const { verifyFirebaseToken, requireAdminRole } = require('./middleware/auth');
 const { createManagedUser } = require('./services/userProvisioning');
 
 initFirebaseAdmin();
@@ -16,7 +15,8 @@ app.get('/health', (_req, res) => {
   res.status(200).json({ ok: true });
 });
 
-app.post('/admin/users', verifyFirebaseToken, requireAdminRole, async (req, res) => {
+// No auth/admin middleware: open endpoint for user creation (temporary mode).
+app.post('/admin/users', async (req, res) => {
   const result = await createManagedUser(req.body || {});
 
   if (!result.ok) {

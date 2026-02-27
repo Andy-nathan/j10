@@ -1,14 +1,16 @@
-﻿import { auth } from '../config/firebase';
+import { auth } from '../config/firebase';
 
 const API_BASE_URL = process.env.REACT_APP_ADMIN_API_URL;
 
-const getIdToken = async () => {
+const getOptionalIdToken = async () => {
   const currentUser = auth.currentUser;
-  if (!currentUser) {
-    throw new Error('Session admin introuvable. Reconnecte-toi.');
-  }
+  if (!currentUser) return null;
 
-  return currentUser.getIdToken();
+  try {
+    return await currentUser.getIdToken();
+  } catch {
+    return null;
+  }
 };
 
 export const createMobileUserByAdmin = async ({ nom, email, telephone, password, companyIds }) => {
@@ -16,14 +18,19 @@ export const createMobileUserByAdmin = async ({ nom, email, telephone, password,
     throw new Error('REACT_APP_ADMIN_API_URL is missing in .env');
   }
 
-  const token = await getIdToken();
+  const token = await getOptionalIdToken();
+
+  const headers = {
+    'Content-Type': 'application/json',
+  };
+
+  if (token) {
+    headers.Authorization = `Bearer ${token}`;
+  }
 
   const response = await fetch(`${API_BASE_URL}/admin/users`, {
     method: 'POST',
-    headers: {
-      'Content-Type': 'application/json',
-      Authorization: `Bearer ${token}`,
-    },
+    headers,
     body: JSON.stringify({
       nom: (nom || '').trim(),
       email: (email || '').trim().toLowerCase(),
@@ -50,9 +57,7 @@ export const getFunctionErrorMessage = (error) => {
 
   if (message.includes('REACT_APP_ADMIN_API_URL')) return 'URL API admin manquante dans .env';
   if (status === 400) return 'Donnees invalides. Verifie les champs obligatoires.';
-  if (status === 401) return 'Session invalide. Reconnecte-toi en admin.';
-  if (status === 403) return 'Action reservee aux administrateurs.';
-  if (status === 409) return 'Email deja utilise ou entreprise deja assignee.';
+  if (status === 409) return 'Email deja utilise ou contrainte metier detectee.';
 
   return message || 'Erreur serveur lors de la creation utilisateur.';
 };

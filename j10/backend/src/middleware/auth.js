@@ -1,4 +1,4 @@
-﻿const { admin } = require('../firebaseAdmin');
+const { admin } = require('../firebaseAdmin');
 
 const verifyFirebaseToken = async (req, res, next) => {
   const authHeader = req.headers.authorization || '';
@@ -18,6 +18,11 @@ const verifyFirebaseToken = async (req, res, next) => {
 };
 
 const requireAdminRole = async (req, res, next) => {
+  // Temporary bypass for setup/debug only.
+  if (process.env.SKIP_ADMIN_ROLE_CHECK === 'true') {
+    return next();
+  }
+
   try {
     const adminDoc = await admin.firestore().collection('admins').doc(req.auth.uid).get();
 

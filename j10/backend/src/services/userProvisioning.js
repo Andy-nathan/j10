@@ -1,58 +1,35 @@
-﻿const { admin } = require('../firebaseAdmin');
+const { admin } = require('../firebaseAdmin');
 
-const validateRequiredFields = ({ nom, email, password }) => {
-  if (!String(nom || '').trim() || !String(email || '').trim() || !String(password || '')) {
-    return 'nom, email and password are required.';
-  }
-
-  if (String(password).length < 6) {
-    return 'Password must be at least 6 characters.';
-  }
-
-  return null;
-};
-
-const findCompanyConflicts = async (companyIds = []) => {
-  if (!Array.isArray(companyIds) || companyIds.length === 0) {
-    return [];
-  }
-
-  const usersSnap = await admin.firestore().collection('users').get();
-  const conflicts = new Set();
-
-  usersSnap.forEach((doc) => {
-    const ids = Array.isArray(doc.data()?.companyIds) ? doc.data().companyIds : [];
-    ids.forEach((id) => {
-      if (companyIds.includes(id)) conflicts.add(id);
-    });
-  });
-
-  return Array.from(conflicts);
+const normalizeCompanyIds = (companyIds) => {
+  if (!Array.isArray(companyIds)) return [];
+  return companyIds.map((x) => String(x || '').trim()).filter(Boolean);
 };
 
 const createManagedUser = async ({ nom, email, telephone, password, companyIds = [] }) => {
-  const error = validateRequiredFields({ nom, email, password });
-  if (error) {
-    return { ok: false, status: 400, message: error };
-  }
+  const safeEmail = String(email || '').trim().toLowerCase();
+  const safePassword = String(password || '');
+  const safeNom = String(nom || '').trim() || (safeEmail.includes('@') ? safeEmail.split('@')[0] : 'utilisateur');
 
-  const conflicts = await findCompanyConflicts(companyIds);
-  if (conflicts.length > 0) {
-    return { ok: false, status: 409, message: 'One or more companies are already assigned to another user.' };
+  if (!safeEmail || !safePassword) {
+    return { ok: false, status: 400, message: 'email and password are required.' };
   }
 
   let authUser;
 
   try {
     authUser = await admin.auth().createUser({
-      email: String(email).trim().toLowerCase(),
-      password: String(password),
-      displayName: String(nom).trim(),
+      email: safeEmail,
+      password: safePassword,
+      displayName: safeNom,
       disabled: false,
     });
   } catch (err) {
     if (err?.code === 'auth/email-already-exists') {
       return { ok: false, status: 409, message: 'Email already exists.' };
+    }
+
+    if (err?.code === 'auth/invalid-password') {
+      return { ok: false, status: 400, message: 'Invalid password (Firebase requires at least 6 chars).' };
     }
 
     return { ok: false, status: 500, message: 'Failed to create auth user.' };
@@ -63,10 +40,10 @@ const createManagedUser = async ({ nom, email, telephone, password, companyIds =
   try {
     await admin.firestore().collection('users').doc(authUser.uid).set({
       uid: authUser.uid,
-      nom: String(nom).trim(),
-      email: String(email).trim().toLowerCase(),
+      nom: safeNom,
+      email: safeEmail,
       telephone: String(telephone || '').trim(),
-      companyIds: Array.isArray(companyIds) ? companyIds : [],
+      companyIds: normalizeCompanyIds(companyIds),
       active: true,
       role: 'user',
       lastLoginAt: null,
