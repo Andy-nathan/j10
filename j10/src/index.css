@@ -1,0 +1,37 @@
+/* Reset basique + variables couleurs J10 */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --primary: #e53935;           /* Rouge J10 */
+  --primary-dark: #b71c1c;
+  --text-primary: #212121;
+  --text-secondary: #757575;
+  --background: #F6F6F6;
+  --surface: #ffffff;
+  --divider: #bdbdbd;
+  --success: #43a047;
+  --error: #ff5252;
+  --back:#F9FCFD;
+}
+
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background-color: var(--background);
+  color: var(--text-primary);
+  min-height: 100vh;
+}
+
+.admin-layout {
+  display: flex;
+}
+
+.main-content {
+  margin-left: 250px;
+  flex: 1;
+  min-height: 100vh;
+  background: #f8f9fa;
+}

@@ -1,0 +1,132 @@
+﻿.utilisateur-page {
+  min-height: 100vh;
+  padding: 34px 36px;
+  background: #f4f5f8;
+  color: #222;
+}
+
+.utilisateur-header h1 {
+  margin: 0 0 20px;
+  font-size: 37px;
+  font-weight: 700;
+}
+
+.utilisateur-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 34px;
+  margin-bottom: 22px;
+}
+
+.utilisateur-search {
+  width: 370px;
+  height: 40px;
+  border: 1px solid #64646b;
+  border-radius: 8px;
+  background: #f9f9fc;
+  padding: 0 12px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.utilisateur-search input {
+  flex: 1;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  font-size: 12px;
+  color: #303030;
+}
+
+.utilisateur-search svg {
+  color: #6d6d74;
+}
+
+.utilisateur-add-btn {
+  height: 40px;
+  border: 0;
+  border-radius: 8px;
+  background: #ef4e34;
+  color: #fff;
+  font-size: 14px;
+  font-weight: 700;
+  padding: 0 16px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+}
+
+.utilisateur-section-label {
+  margin: 0 0 14px;
+  color: #8a8a8f;
+  font-size: 14px;
+}
+
+.utilisateur-table-wrap {
+  overflow-x: auto;
+}
+
+.utilisateur-table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 760px;
+}
+
+.utilisateur-table thead tr {
+  border-top: 1px solid #a8a8ad;
+  border-bottom: 1px solid #a8a8ad;
+}
+
+.utilisateur-table th {
+  text-align: left;
+  font-size: 11px;
+  font-weight: 700;
+  color: #212121;
+  padding: 8px 6px;
+}
+
+.utilisateur-table tbody tr {
+  border-bottom: 1px solid #b3b3b8;
+  height: 36px;
+}
+
+.utilisateur-table td {
+  font-size: 12px;
+  color: #4f4f54;
+  padding: 6px;
+}
+
+.utilisateur-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.utilisateur-actions button {
+  border: 0;
+  background: transparent;
+  color: #111;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+@media (max-width: 760px) {
+  .utilisateur-page {
+    padding: 22px 16px;
+  }
+
+  .utilisateur-toolbar {
+    justify-content: flex-start;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .utilisateur-search {
+    width: 100%;
+  }
+}

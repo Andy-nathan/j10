@@ -1,0 +1,172 @@
+﻿.entreprise-page {
+  min-height: 100vh;
+  padding: 34px 36px;
+  background: #f4f5f8;
+  color: #222;
+}
+
+.entreprise-header h1 {
+  margin: 0 0 20px;
+  font-size: 37px;
+  font-weight: 700;
+}
+
+.entreprise-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 34px;
+  margin-bottom: 26px;
+}
+
+.entreprise-search {
+  width: 370px;
+  height: 40px;
+  border: 1px solid #64646b;
+  border-radius: 8px;
+  background: #f9f9fc;
+  padding: 0 12px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.entreprise-search input {
+  flex: 1;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  font-size: 12px;
+  color: #303030;
+}
+
+.entreprise-search svg {
+  color: #6d6d74;
+}
+
+.entreprise-add-btn {
+  height: 40px;
+  border: 0;
+  border-radius: 8px;
+  background: #ef4e34;
+  color: #fff;
+  font-size: 14px;
+  font-weight: 700;
+  padding: 0 16px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+}
+
+.entreprise-section-label {
+  margin: 0 0 18px;
+  color: #8a8a8f;
+  font-size: 14px;
+}
+
+.entreprise-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(190px, 1fr));
+  gap: 24px 34px;
+  max-width: 920px;
+  align-items: center;
+}
+
+.entreprise-card {
+  background: #f8f8fb;
+  border: 1px solid #ececf1;
+  border-radius: 10px;
+}
+
+.entreprise-card-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 10px 8px;
+  border-bottom: 1px solid #ececf1;
+}
+
+.entreprise-logo-box {
+  width: 28px;
+  height: 28px;
+  border-radius: 2px;
+  background: #77bfe7;
+  color: #fff;
+  font-weight: 700;
+  display: grid;
+  place-items: center;
+}
+
+.entreprise-card-head h3 {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.entreprise-card-meta {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  padding: 8px 10px 10px;
+}
+
+.entreprise-card-meta small {
+  display: block;
+  font-size: 9px;
+  color: #8b8b91;
+  margin-bottom: 2px;
+}
+
+.entreprise-card-meta span {
+  font-size: 10px;
+  color: #5f5f64;
+}
+
+.entreprise-card-actions {
+  border-top: 1px solid #ececf1;
+  padding: 8px 10px;
+  display: flex;
+  justify-content: flex-end;
+  gap: 6px;
+}
+
+.entreprise-card-actions button {
+  border: 0;
+  background: transparent;
+  color: #444;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.entreprise-card-actions .danger {
+  color: #ee5757;
+}
+
+@media (max-width: 1100px) {
+  .entreprise-grid {
+    grid-template-columns: repeat(2, minmax(190px, 1fr));
+  }
+}
+
+@media (max-width: 760px) {
+  .entreprise-page {
+    padding: 22px 16px;
+  }
+
+  .entreprise-toolbar {
+    justify-content: flex-start;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .entreprise-search {
+    width: 100%;
+  }
+
+  .entreprise-grid {
+    grid-template-columns: 1fr;
+  }
+}
